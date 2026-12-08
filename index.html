@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>الي عمري♥🙈</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-pink: #ff2d7d;
+            --light-pink: #ff85b3;
+            --dark-pink: #bc105d;
+            --soft-bg: #fff0f6;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.7);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Segoe UI", Roboto, sans-serif; }
+        
+        body { 
+            margin: 0; 
+            background: radial-gradient(circle at center, var(--soft-bg) 0%, #ffdae9 100%);
+            color: var(--dark-pink);
+            overflow: hidden; 
+        }
+
+        /* --- تأثير الخلفية --- */
+        .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .heart-particle { position: absolute; color: var(--primary-pink); opacity: 0.3; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* --- شاشة القفل (Page 1) --- */
+        #page-1 {
+            height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: fixed; width: 100%; z-index: 9999; transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: inherit;
+        }
+        #page-1.hide { transform: scale(0.8) translateY(-100vh); opacity: 0; pointer-events: none; }
+
+        .header-text { color: var(--dark-pink); font-size: 24px; font-weight: 900; margin-bottom: 40px; text-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .lock-container { position: relative; width: 340px; height: 400px; perspective: 1000px; }
+        
+        .shackle {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            width: 170px; height: 200px; border: 25px solid #ff7eb3;
+            border-bottom: none; border-radius: 85px 85px 0 0;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ff7eb3 50%, #ff4d8d 100%);
+            box-shadow: inset 0 10px 20px rgba(255,255,255,0.8), 0 10px 30px rgba(214, 51, 132, 0.2);
+            z-index: 1; transition: 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .heart {
+            position: absolute; bottom: 0; width: 340px; height: 300px;
+            background: radial-gradient(circle at 30% 30%, #ff6fa5 0%, #ff2d7d 45%, #d61c5f 100%);
+            clip-path: path('M170 300 L150 280 C65 215 0 170 0 95 C0 45 40 0 95 0 C125 0 155 15 170 40 C185 15 215 0 245 0 C300 0 340 45 340 95 C340 170 275 215 190 280 Z');
+            z-index: 2; box-shadow: 0 30px 60px rgba(188, 16, 93, 0.4);
+            animation: heartbeat 2s ease-in-out infinite; display: flex; align-items: center; justify-content: center;
+        }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+        .capsule-row { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 3; direction: ltr; }
+        .capsule {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px) saturate(150%);
+            width: 80px; height: 140px; border-radius: 40px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            padding: 10px 0; border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .val-box { background: #ffffff; width: 65px; height: 45px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: var(--dark-pink); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-arrow { width: 38px; height: 38px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-pink); font-size: 18px; cursor: pointer; }
+        .unlock-btn { margin-top: 40px; background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink)); color: #fff; border: none; padding: 16px 50px; border-radius: 50px; font-weight: 900; font-size: 18px; cursor: pointer; box-shadow: 0 15px 30px rgba(214, 51, 132, 0.4); }
+
+        /* --- الصفحة الثانية (Page 2) --- */
+        #page-2 { display: none; opacity: 0; height: 100vh; overflow-y: auto; position: relative; z-index: 5; transition: 1s; padding-top: 20px; }
+        .container { padding: 30px 20px; max-width: 500px; margin: 0 auto; }
+        .main-title { font-weight: 900; background: linear-gradient(45deg, var(--dark-pink), var(--primary-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; font-size: 32px; }
+        .count-box { background: var(--glass); border: 1px solid var(--glass-border); padding: 20px 5px; border-radius: 25px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 8px 20px rgba(214, 51, 132, 0.1); }
+        .count-num { font-size: 28px; font-weight: 900; display: block; color: var(--dark-pink); }
+        .counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 30px 0; }
+        .music-bar { background: var(--glass); padding: 18px; border-radius: 30px; border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 15px; margin: 25px 0; backdrop-filter: blur(20px); box-shadow: 0 8px 25px rgba(214, 51, 132, 0.08); }
+        .play-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 45, 125, 0.3); }
+        .glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 35px; margin-bottom: 30px; overflow: hidden; opacity: 0; transform: translateY(40px); transition: 1s; box-shadow: 0 12px 30px rgba(214, 51, 132, 0.12); backdrop-filter: blur(12px); }
+        .glass-card.show { opacity: 1; transform: translateY(0); }
+        .glass-card img { width: 100%; display: block; }
+        
+        /* --- تصميم مربع الفيديو الشيك --- */
+        .video-showcase {
+            background: rgba(255, 255, 255, 0.55);
+            border: 2px solid var(--primary-pink);
+            border-radius: 35px;
+            padding: 18px;
+            margin: 35px 0;
+            box-shadow: 0 15px 40px rgba(255, 45, 125, 0.22);
+            backdrop-filter: blur(15px);
+            text-align: center;
+        }
+        .video-wrapper {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            background: #000;
+            position: relative;
+        }
+        .video-wrapper video {
+            width: 100%;
+            max-height: 450px;
+            display: block;
+            object-fit: cover;
+        }
+        .video-caption {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--dark-pink);
+            text-shadow: 0 2px 8px rgba(255, 45, 125, 0.15);
+        }
+
+        .note-card { min-width: 150px; height: 150px; position: relative; transition: 0.8s; transform-style: preserve-3d; cursor: pointer; }
+        .note-card.flipped { transform: rotateY(180deg); }
+        .note-front, .note-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 30px; border: 1px solid var(--glass-border); }
+        .note-front { background: var(--glass); color: var(--primary-pink); font-size: 35px; }
+        .note-back { background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink)); transform: rotateY(180deg); font-size: 14px; font-weight: 700; text-align: center; color: white; }
+        .promise-item { background: var(--glass); border: 1px solid var(--glass-border); padding: 15px 20px; border-radius: 20px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; color: var(--dark-pink); font-weight: 600; }
+        .promise-item i { color: var(--primary-pink); }
+        
+        .actions-row { display: flex; flex-direction: column; gap: 15px; align-items: center; padding-bottom: 100px; margin-top: 30px; }
+        .btn-outline { background: white; border: 2px solid var(--primary-pink); color: var(--primary-pink); padding: 15px 35px; border-radius: 50px; cursor: pointer; font-weight: 800; width: 100%; max-width: 320px; font-size: 16px; box-shadow: 0 8px 20px rgba(255, 45, 125, 0.15); transition: 0.3s; }
+        .btn-filled { background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink)); border: none; color: white; padding: 16px 35px; border-radius: 50px; cursor: pointer; font-weight: 800; width: 100%; max-width: 320px; font-size: 16px; box-shadow: 0 10px 25px rgba(214, 51, 132, 0.3); transition: 0.3s; }
+
+        /* --- الصفحات الإضافية (Page 3 & Page 4) --- */
+        .overlay-page { display: none; opacity: 0; position: fixed; inset: 0; z-index: 10000; background: radial-gradient(circle at center, var(--soft-bg) 0%, #ffdae9 100%); transition: 0.8s; overflow-y: auto; }
+        .secret-content { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+        .floating-message { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); border: 2px solid var(--primary-pink); padding: 35px 25px; border-radius: 40px; box-shadow: 0 20px 50px rgba(214, 51, 132, 0.25); max-width: 420px; width: 100%; }
+        .msg-body { font-size: 15.5px; line-height: 1.9; color: #444; font-weight: 600; text-align: center; }
+        .msg-body p { margin-bottom: 14px; }
+        .back-btn { background: var(--soft-bg); border: 1.5px solid var(--primary-pink); color: var(--dark-pink); padding: 10px 28px; border-radius: 30px; margin-top: 25px; font-size: 14px; cursor: pointer; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <!-- الصفحة الأولى: القفل -->
+    <section id="page-1">
+        <div class="header-text">ع. ع. ح. ن</div>
+        <div class="lock-container">
+            <div class="shackle" id="shackle"></div>
+            <div class="heart"><div class="heart-shine"></div></div>
+            <div class="capsule-row">
+                <div class="capsule">
+                    <div class="btn-arrow" onclick="change('y', 1)"><i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="val-box" id="y">2000</div>
+                    <div class="btn-arrow" onclick="change('y', -1)"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+                <div class="capsule">
+                    <div class="btn-arrow" onclick="change('m', 1)"><i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="val-box" id="m">01</div>
+                    <div class="btn-arrow" onclick="change('m', -1)"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+                <div class="capsule">
+                    <div class="btn-arrow" onclick="change('d', 1)"><i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="val-box" id="d">01</div>
+                    <div class="btn-arrow" onclick="change('d', -1)"><i class="fa-solid fa-chevron-down"></i></div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:30px; color: var(--dark-pink); font-weight: 700;">علي عهدنا حتي نلتقي</div>
+        <button class="unlock-btn" onclick="openLock()">Unlock Now ❤️</button>
+    </section>
+
+    <!-- الصفحة الثانية: المحتوى الرئيسي -->
+    <section id="page-2">
+        <div class="container">
+            <header>
+                <h2 class="main-title">وسيم & جهاد</h2>
+                <p style="text-align:center; opacity:0.8; font-weight:600;">كل لحظة معاكي هي عمر جديد</p>
+            </header>
+
+            <!-- العداد اللايف -->
+            <div class="counter-grid">
+                <div class="count-box"><span id="years" class="count-num">0</span><span style="font-size:12px; font-weight:700;">سنة</span></div>
+                <div class="count-box"><span id="months" class="count-num">0</span><span style="font-size:12px; font-weight:700;">شهر</span></div>
+                <div class="count-box"><span id="days" class="count-num">0</span><span style="font-size:12px; font-weight:700;">يوم</span></div>
+                <div class="count-box"><span id="hours" class="count-num">0</span><span style="font-size:12px; font-weight:700;">ساعة</span></div>
+                <div class="count-box"><span id="mins" class="count-num">0</span><span style="font-size:12px; font-weight:700;">دقيقة</span></div>
+                <div class="count-box"><span id="secs" class="count-num">0</span><span style="font-size:12px; font-weight:700;">ثانية</span></div>
+            </div>
+
+            <!-- شريط الأغنية -->
+            <div class="music-bar">
+                <div class="play-icon" onclick="toggleMusic()"><i id="pIcon" class="fa-solid fa-play"></i></div>
+                <div style="flex:1">
+                    <div style="font-size:16px; font-weight:800; color:var(--dark-pink)">أغنيتنا الخاصة</div>
+                    <div style="font-size:12px; opacity:0.7;">الأغنية اللي بتوصفنا 🎵</div>
+                </div>
+                <audio id="loveSong" loop playsinline src="https://cdn.rapidfile.cc/N2FzaGVpnx/_%D9%85%D8%B3%D8%A7_%D8%A7%D9%84%D8%AA%D9%85%D8%A7%D8%B3%D9%8A%20_fyp(MP4).mp4"></audio>
+            </div>
+
+            <div class="promises-section" style="margin: 30px 0;">
+                <div class="promise-item"><i class="fa-solid fa-hand-holding-heart"></i> <span>هفضل سندك في كل وقت</span></div>
+                <div class="promise-item"><i class="fa-solid fa-shield-halved"></i> <span>هكون دايماً أمانك وضحكتك</span></div>
+                <div class="promise-item"><i class="fa-solid fa-infinity"></i> <span>حبنا ملوش نهاية.. وعد</span></div>
+            </div>
+
+            <p style="text-align:center; font-weight:900; color:var(--primary-pink); margin-bottom:10px;">إضغطي هنا ✨</p>
+            <div style="display: flex; overflow-x: auto; gap: 15px; padding-bottom: 20px;">
+                <div class="note-card" onclick="this.classList.toggle('flipped')">
+                    <div class="note-front"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="note-back">إنتي أجمل نعمة في حياتي ❤️</div>
+                </div>
+                <div class="note-card" onclick="this.classList.toggle('flipped')">
+                    <div class="note-front"><i class="fa-solid fa-star"></i></div>
+                    <div class="note-back">وجودك بيخلي الدنيا منورة ✨</div>
+                </div>
+                <div class="note-card" onclick="this.classList.toggle('flipped')">
+                    <div class="note-front"><i class="fa-solid fa-crown"></i></div>
+                    <div class="note-back">ملكة قلبي للأبد 💍</div>
+                </div>
+            </div>
+
+            <!-- معرض الصور -->
+            <div class="gallery">
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/dHlhL6gMPX/IMG-20261207-WA0003.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">أحلى صدفة في عمري ❤️</div></div>
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/nlnMc7jKdk/IMG-20261207-WA0004.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">ضحكتك هي حياتي ✨</div></div>
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/f9q92wEkqU/IMG-20261207-WA0005.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">عالمي الخاص بيكي</div></div>
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/As9H4lV1LL/IMG-20261207-WA0006.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">أماني وراحتك</div></div>
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/6p6pRQHRWq/IMG-20261207-WA0007.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">نصي التاني</div></div>
+                <div class="glass-card"><img src="https://cdn.rapidfile.cc/lHLM3awul0/IMG-20261207-WA0008.jpg"><div style="padding:18px; text-align:center; font-weight: 700;">حب العمر كله 💍</div></div>
+            </div>
+
+            <!-- مربع الفيديو الشيك -->
+            <div class="video-showcase glass-card">
+                <div class="video-wrapper">
+                    <video id="specialVideo" controls playsinline preload="metadata" src="https://cdn.rapidfile.cc/N2FzaGVpnx/_%D9%85%D8%B3%D8%A7_%D8%A7%D9%84%D8%AA%D9%85%D8%A7%D8%B3%D9%8A%20_fyp(MP4).mp4"></video>
+                </div>
+                <div class="video-caption">قمري ي ناس♥😍</div>
+            </div>
+
+            <!-- أزرار الصفحات الإضافية -->
+            <div class="actions-row">
+                <button class="btn-filled" onclick="openOverlay('page-3')">رسالة من قلب وسيم ليكي.. 💌</button>
+                <button class="btn-outline" onclick="openOverlay('page-4')">كلام جوا قلبي ليكي.. ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الصفحة الثالثة: رسالة الزر الأخير -->
+    <section id="page-3" class="overlay-page">
+        <div class="secret-content">
+            <div class="floating-message animate__animated animate__fadeInUp">
+                <i class="fa-solid fa-heart" style="color:var(--primary-pink); font-size:40px; margin-bottom:20px;"></i>
+                <h2 style="color:var(--dark-pink); margin-bottom:20px; font-size: 24px;">إلى جهاد.. ❤️</h2>
+                <div class="msg-body">
+                    <p>وسيم أتغير ومحتاج بس فرصه اخيره يثبتلك ده أنا ديما مكنتش بفكر غير بقلبي وانا معاكي دلوقتي وسيم بيفكر بس بعقله وبيحبك بقلبه علشان يحفظ عليكي وعلشان يكون ديما معاكي</p>
+                    <p>وإزاي ما تكونيش أجمل قدر؟!</p>
+                    <p>وإنتِ اللي حلّيتي جوا الكيان مكان النقاء، ورفعتي معنى الحب فوق أي كلام مدح…</p>
+                    <p>عندك هيبة فيها فخامة وجمال، وصدق نادر بيجمع بين الصفاء والوفا…</p>
+                    <p>فبقى وجودك الجميل في أيامي هو النور، وقربك الراقي لروحي هو الارتواء…</p>
+                    <p>ما كنتيش يوم أمنية ممكن تنتهي، إنتِ اليقين الثابت بتدابير ربنا…</p>
+                    <p>فاعرفي يا أميرة الروح، ويا متفرّدة بين كل النساء، إنك أعظم نصيب، وإنك كنتِ وهتفضلي أجمل قدر ربنا أهداهولي.</p>
+                </div>
+                <button class="back-btn" onclick="closeOverlay('page-3')">رجوع لصفحتنا ❤️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الصفحة الرابعة: الصفحة المستقلة -->
+    <section id="page-4" class="overlay-page">
+        <div class="secret-content">
+            <div class="floating-message animate__animated animate__fadeInUp">
+                <i class="fa-solid fa-sparkles" style="color:var(--gold); font-size:40px; margin-bottom:20px;"></i>
+                <h2 style="color:var(--dark-pink); margin-bottom:20px; font-size: 26px;">بحبك يا جهاد.. 💕</h2>
+                <div class="msg-body" style="font-style: italic;">
+                    <p>
+                        بحبك مش علشان محتاجك…<br>
+                        بحبك علشان قلبي بيهدى أول ما اسمك ييجي في بالي.<br>
+                        وجودك في حياتي نعمة، وضحكتك سبب إني أبتسم من غير سبب.<br>
+                        إنتِ مش بس حبيبتي،<br>
+                        إنتِ الأمان، والونس، والحلم اللي مش عايز أصحى منه.<br>
+                        كل مرة أشوفك أحس إن الدنيا لسه بخير طول ما إنتِ فيها.<br>
+                        لو الدنيا كلها اختارت تمشي عكسّي،<br>
+                        أنا أختارك إنتِ… كل مرة ومن غير تردد
+                    </p>
+                </div>
+                <div style="margin-top:20px; font-weight:900; color:var(--primary-pink); font-size: 19px;">بحبك للأبد ❤️</div>
+                <button class="back-btn" onclick="closeOverlay('page-4')">رجوع لصفحتنا ❤️</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // الباسورد المطلوب: 2002/01/10
+        const CORRECT = { y: 2002, m: 1, d: 10 };
+
+        function change(id, delta) {
+            let el = document.getElementById(id);
+            let v = parseInt(el.innerText);
+            v += delta;
+            if(id==='y') {
+                if(v < 1990) v = 1990;
+                if(v > 2026) v = 2026;
+            }
+            if(id==='m') { if(v>12) v=1; if(v<1) v=12; }
+            if(id==='d') { if(v>31) v=1; if(v<1) v=31; }
+            el.innerText = (id==='y') ? v : String(v).padStart(2, '0');
+        }
+
+        function openLock() {
+            const y = parseInt(document.getElementById('y').innerText);
+            const m = parseInt(document.getElementById('m').innerText);
+            const d = parseInt(document.getElementById('d').innerText);
+
+            if(y === CORRECT.y && m === CORRECT.m && d === CORRECT.d) {
+                document.getElementById('shackle').style.transform = "translateX(-50%) translateY(-50px) rotate(-15deg)";
+                setTimeout(() => {
+                    document.getElementById('page-1').classList.add('hide');
+                    document.getElementById('page-2').style.display = 'block';
+                    document.body.style.overflow = 'auto';
+                    setTimeout(() => { document.getElementById('page-2').style.opacity = '1'; checkScroll(); }, 50);
+                    startCounter();
+                    playMusic();
+                    createHearts();
+                }, 800);
+            } else {
+                alert("التاريخ غلط يا روحي.. ركزي شوية ❤️");
+            }
+        }
+
+        function openOverlay(pageId) {
+            const page = document.getElementById(pageId);
+            page.style.display = 'block';
+            page.scrollTop = 0;
+            setTimeout(() => { page.style.opacity = '1'; }, 50);
+        }
+
+        function closeOverlay(pageId) {
+            const page = document.getElementById(pageId);
+            page.style.opacity = '0';
+            setTimeout(() => { page.style.display = 'none'; }, 600);
+        }
+
+        // العداد اللايف من 2026/09/26
+        function startCounter() {
+            const start = new Date("2026-09-26T00:00:00");
+            
+            function update() {
+                const now = new Date();
+                let diff = Math.abs(now - start);
+
+                let years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+                let remAfterYears = diff % (1000 * 60 * 60 * 24 * 365.25);
+
+                let months = Math.floor(remAfterYears / (1000 * 60 * 60 * 24 * 30.4375));
+                let remAfterMonths = remAfterYears % (1000 * 60 * 60 * 24 * 30.4375);
+
+                let days = Math.floor(remAfterMonths / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                let mins = Math.floor((diff / (1000 * 60)) % 60);
+                let secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('years').innerText = years;
+                document.getElementById('months').innerText = months;
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('mins').innerText = String(mins).padStart(2, '0');
+                document.getElementById('secs').innerText = String(secs).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        const loveSong = document.getElementById('loveSong');
+        const pIcon = document.getElementById('pIcon');
+        const specialVideo = document.getElementById('specialVideo');
+        let wasPlayingBeforeVideo = false;
+
+        function playMusic() {
+            loveSong.play().then(() => {
+                pIcon.className = 'fa-solid fa-pause';
+            }).catch(() => {
+                pIcon.className = 'fa-solid fa-play';
+            });
+        }
+
+        function toggleMusic() {
+            if(loveSong.paused) {
+                playMusic();
+            } else {
+                loveSong.pause();
+                pIcon.className = 'fa-solid fa-play';
+            }
+        }
+
+        // التحكم التلقائي بين الفيديو والأغنية
+        specialVideo.addEventListener('play', () => {
+            if (!loveSong.paused) {
+                wasPlayingBeforeVideo = true;
+                loveSong.pause();
+                pIcon.className = 'fa-solid fa-play';
+            } else {
+                wasPlayingBeforeVideo = false;
+            }
+        });
+
+        specialVideo.addEventListener('pause', () => {
+            if (wasPlayingBeforeVideo) {
+                playMusic();
+            }
+        });
+
+        specialVideo.addEventListener('ended', () => {
+            if (wasPlayingBeforeVideo) {
+                playMusic();
+            }
+        });
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            setInterval(() => {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid fa-heart heart-particle';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+
+        function checkScroll() {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if(rect.top < window.innerHeight - 30) { card.classList.add('show'); }
+            });
+        }
+        document.getElementById('page-2').onscroll = checkScroll;
+    </script>
+</body>
+</html>
